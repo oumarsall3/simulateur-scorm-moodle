@@ -1,0 +1,135 @@
+/* styles.css : présentation du simulateur.
+   Contraintes retenues : lisible à 360 px de large, contrastes conformes au
+   niveau AA des WCAG 2.1, aucune dépendance externe (police système,
+   pas de CDN), fonctionne hors connexion. */
+
+:root {
+  --bleu: #1D4E89;
+  --bleu-clair: #E8EFF7;
+  --bleu-moyen: #2E6DB4;
+  --bord: #C7D8EC;
+  --sombre: #142F5C;
+  --vert: #0A6B3D;
+  --vert-clair: #E6F4EC;
+  --ambre: #8A5A00;
+  --ambre-clair: #FFF8E1;
+  --rouge: #9B1C1C;
+  --rouge-clair: #FDECEC;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  padding: 16px;
+  font-family: "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  font-size: 16px;
+  line-height: 1.5;
+  color: var(--sombre);
+  background: #F7F9FC;
+}
+
+.cadre { max-width: 720px; margin: 0 auto; }
+
+header.mission {
+  background: var(--bleu);
+  color: #FFFFFF;
+  border-radius: 8px;
+  padding: 18px 20px;
+  margin-bottom: 16px;
+}
+header.mission h1 { margin: 0 0 4px; font-size: 20px; line-height: 1.25; }
+header.mission .sous { margin: 0; font-size: 13px; color: var(--bleu-clair); }
+
+.carte {
+  background: #FFFFFF;
+  border: 1px solid var(--bord);
+  border-radius: 8px;
+  padding: 18px 20px;
+  margin-bottom: 14px;
+}
+
+.progression { display: flex; gap: 6px; margin-bottom: 14px; }
+.progression span {
+  flex: 1; height: 6px; border-radius: 3px; background: var(--bord);
+}
+.progression span.faite { background: var(--vert); }
+.progression span.courante { background: var(--bleu-moyen); }
+
+h2 { font-size: 17px; color: var(--bleu); margin: 0 0 10px; }
+
+.donnees {
+  background: var(--bleu-clair);
+  border-radius: 6px;
+  padding: 12px 14px;
+  margin: 12px 0;
+}
+.donnees dl { margin: 0; display: grid; grid-template-columns: 1fr auto; gap: 4px 12px; }
+.donnees dt { font-size: 14px; }
+.donnees dd { margin: 0; font-weight: 700; font-variant-numeric: tabular-nums; }
+
+label { display: block; font-size: 14px; font-weight: 600; margin-bottom: 6px; }
+
+.saisie { display: flex; gap: 8px; align-items: stretch; flex-wrap: wrap; }
+input[type="number"], input[type="text"], select {
+  flex: 1 1 140px;
+  min-width: 0;
+  font-size: 17px;
+  padding: 10px 12px;
+  border: 2px solid var(--bord);
+  border-radius: 6px;
+  background: #FFFFFF;
+  color: var(--sombre);
+}
+input:focus, select:focus, button:focus {
+  outline: 3px solid var(--bleu-moyen);
+  outline-offset: 1px;
+}
+.unite { align-self: center; font-size: 15px; color: #3A4A66; padding: 0 4px 0 2px; min-width: 2ch; }
+
+button {
+  font-family: inherit;
+  font-size: 15px;
+  font-weight: 600;
+  padding: 11px 18px;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  background: var(--bleu);
+  color: #FFFFFF;
+}
+button:hover { background: var(--bleu-moyen); }
+button.secondaire { background: #FFFFFF; color: var(--bleu); border: 2px solid var(--bleu); }
+button.secondaire:hover { background: var(--bleu-clair); }
+
+.retour { border-radius: 6px; padding: 12px 14px; margin-top: 12px; font-size: 15px; }
+.retour.juste { background: var(--vert-clair); border-left: 5px solid var(--vert); color: var(--vert); }
+.retour.faux { background: var(--rouge-clair); border-left: 5px solid var(--rouge); color: var(--rouge); }
+.retour.aide { background: var(--ambre-clair); border-left: 5px solid var(--ambre); color: var(--ambre); }
+
+.bilan .chiffre { font-size: 40px; font-weight: 700; color: var(--bleu); line-height: 1; }
+.bilan .mention { font-size: 15px; margin-top: 4px; }
+.bilan .mention.reussi { color: var(--vert); font-weight: 700; }
+.bilan .mention.echoue { color: var(--rouge); font-weight: 700; }
+
+.constat { border-radius: 6px; padding: 11px 14px; margin: 8px 0; font-size: 15px; }
+.constat.positif { background: var(--vert-clair); border-left: 4px solid var(--vert); }
+.constat.attention { background: var(--ambre-clair); border-left: 4px solid var(--ambre); }
+.constat.neutre { background: var(--bleu-clair); border-left: 4px solid var(--bleu-moyen); }
+
+table.recap { width: 100%; border-collapse: collapse; margin-top: 12px; font-size: 14px; }
+table.recap td { padding: 6px 0; border-top: 1px solid var(--bord); }
+table.recap td:last-child { text-align: right; font-weight: 600; font-variant-numeric: tabular-nums; }
+
+.etat {
+  font-size: 12px; color: #5A6B85; margin-top: 14px; text-align: center;
+}
+.etat.autonome { color: var(--ambre); }
+
+.actions { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 14px; }
+
+@media (max-width: 420px) {
+  body { padding: 10px; }
+  .carte { padding: 14px; }
+  header.mission h1 { font-size: 18px; }
+}

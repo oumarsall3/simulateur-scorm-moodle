@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  imsmanifest.xml : carte d'identité du paquet SCORM.
+
+  À personnaliser avant l'empaquetage :
+    - identifier du manifeste et de l'organisation (un identifiant unique)
+    - title de l'organisation et de l'item (ce que voit l'apprenant)
+    - masteryscore (seuil de réussite, cohérent avec scenario.js)
+
+  Le fichier respecte SCORM 1.2, retenu plutôt que la version 2004 parce
+  qu'il est accepté par toutes les plateformes Moodle en service et qu'il
+  suffit largement pour un simulateur : score, statut et reprise de session.
+-->
+<manifest identifier="SIM-EXEMPLE-DILUTION"
+          version="1.0"
+          xmlns="http://www.imsproject.org/xsd/imscp_rootv1p1p2"
+          xmlns:adlcp="http://www.adlnet.org/xsd/adlcp_rootv1p2"
+          xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+          xsi:schemaLocation="http://www.imsproject.org/xsd/imscp_rootv1p1p2 imscp_rootv1p1p2.xsd
+                              http://www.imsglobal.org/xsd/imsmd_rootv1p2p1 imsmd_rootv1p2p1.xsd
+                              http://www.adlnet.org/xsd/adlcp_rootv1p2 adlcp_rootv1p2.xsd">
+
+  <metadata>
+    <schema>ADL SCORM</schema>
+    <schemaversion>1.2</schemaversion>
+  </metadata>
+
+  <organizations default="ORG-DILUTION">
+    <organization identifier="ORG-DILUTION">
+      <title>Préparer une solution désinfectante</title>
+      <item identifier="ITEM-DILUTION" identifierref="RES-DILUTION" isvisible="true">
+        <title>Préparer une solution désinfectante</title>
+        <adlcp:masteryscore>70</adlcp:masteryscore>
+        <adlcp:maxtimeallowed>01:00:00</adlcp:maxtimeallowed>
+        <adlcp:datafromlms></adlcp:datafromlms>
+      </item>
+    </organization>
+  </organizations>
+
+  <resources>
+    <resource identifier="RES-DILUTION" type="webcontent" adlcp:scormtype="sco" href="index.html">
+      <file href="index.html"/>
+      <file href="styles.css"/>
+      <file href="scorm-api.js"/>
+      <file href="moteur.js"/>
+      <file href="scenario.js"/>
+      <file href="application.js"/>
+    </resource>
+  </resources>
+
+</manifest>

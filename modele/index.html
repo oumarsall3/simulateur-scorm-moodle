@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Simulateur</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<div class="cadre">
+
+  <header class="mission">
+    <h1 id="titre">Chargement</h1>
+    <p class="sous" id="sousTitre"></p>
+  </header>
+
+  <div class="carte" id="ecranAccueil">
+    <h2>Votre mission</h2>
+    <p id="consigne"></p>
+    <p><strong>Les valeurs changent à chaque tentative.</strong> Vous pouvez recommencer
+       autant de fois que nécessaire ; la meilleure tentative est retenue.</p>
+    <div class="actions">
+      <button id="btnDemarrer">Commencer la mission</button>
+    </div>
+  </div>
+
+  <div class="carte" id="ecranEtape" hidden>
+    <div class="progression" id="progression"></div>
+    <h2 id="titreEtape"></h2>
+    <p id="enonce"></p>
+    <div class="donnees" id="donnees"></div>
+
+    <label for="reponse" id="libelleChamp"></label>
+    <div class="saisie">
+      <input type="number" id="reponse" step="any" autocomplete="off">
+      <span class="unite" id="unite"></span>
+      <button id="btnValider">Valider</button>
+    </div>
+
+    <div class="actions">
+      <button class="secondaire" id="btnAide">Afficher une aide</button>
+    </div>
+
+    <div id="retour"></div>
+  </div>
+
+  <div class="carte bilan" id="ecranBilan" hidden>
+    <h2>Bilan de la mission</h2>
+    <div class="chiffre" id="scoreAffiche">0</div>
+    <div class="mention" id="mention"></div>
+
+    <div id="constats"></div>
+
+    <table class="recap" id="recap"></table>
+
+    <div class="actions">
+      <button id="btnRecommencer">Nouvelle mission</button>
+    </div>
+  </div>
+
+  <p class="etat" id="etatScorm"></p>
+
+</div>
+
+<script src="scorm-api.js"></script>
+<script src="moteur.js"></script>
+<script src="scenario.js"></script>
+<script src="application.js"></script>
+</body>
+</html>
